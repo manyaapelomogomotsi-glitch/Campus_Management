@@ -8,49 +8,27 @@ A small PHP application with three campus administration modules:
 
 The app uses PHP sessions rather than a database. Its example records and changes are temporary; do not enter real student or personal information.
 
-## Run locally
+## Run with XAMPP on Windows
 
-### Requirements
+1. Install and open [XAMPP](https://www.apachefriends.org/).
+2. In the XAMPP Control Panel, start **Apache**. MySQL is not needed for this project.
+3. Put the project folder inside XAMPP's `htdocs` directory. The default location is `C:\\xampp\\htdocs\\Campus_Management`.
+   - To clone with Git, open Command Prompt and run:
 
-- PHP 8.3 or later
-- Git (to clone the project)
+     ```bat
+     cd C:\\xampp\\htdocs
+     git clone https://github.com/manyaapelomogomotsi-glitch/Campus_Management.git
+     ```
 
-### Start the app
+   - Or download the repository ZIP from GitHub and extract the `Campus_Management` folder into `C:\\xampp\\htdocs`.
+4. Open [http://localhost/Campus_Management/](http://localhost/Campus_Management/) in your browser.
 
-```sh
-git clone https://github.com/manyaapelomogomotsi-glitch/Campus_Management.git
-cd Campus_Management
-php -S 127.0.0.1:8000
-```
-
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000). Leave the terminal running while you use the app. Press `Ctrl+C` in that terminal to stop the server. No Composer packages or database setup are required.
-
-### Run with Docker
-
-If Docker is installed and running, build and start the included PHP/Apache image:
-
-```sh
-docker build -t campus-management .
-docker run --rm -p 10000:10000 campus-management
-```
-
-Then open [http://127.0.0.1:10000](http://127.0.0.1:10000).
-
-## Deploy to Render
-
-The included `render.yaml` and `Dockerfile` describe a Render web service. To deploy it:
-
-1. Sign in to Render and choose **New → Blueprint**.
-2. Connect your GitHub account if asked, then select `manyaapelomogomotsi-glitch/Campus_Management`.
-3. Review the service from `render.yaml` and start the deployment.
-4. After the deploy succeeds, open the `onrender.com` URL shown on the service page and use that URL as the live demo link.
-
-A live URL is not included here because this repository has not yet been deployed to a Render account. Render's free service may sleep when idle. The app is a demonstration and does not provide persistent storage or authentication.
+If you installed XAMPP somewhere other than `C:\\xampp`, use that installation's `htdocs` folder. No Composer packages, database setup, or MySQL service are required.
 
 ## Portfolio and CV
 
-Until a live deployment exists, link to this public repository from your CV or portfolio rather than listing a non-working demo URL. For example:
+Until you have a live deployment, link to this public repository from your CV or portfolio rather than listing a non-working demo URL. For example:
 
 > **Campus Management System** — Built a PHP application for campus parking permits, library borrowing and fines, and student performance reporting. [Source code](https://github.com/manyaapelomogomotsi-glitch/Campus_Management)
 
-Once you deploy it, add the working Render URL as a separate **Live demo** link. Be ready to explain what you built and its current limitations (session-only data; no database or login).
+Only add a **Live demo** link if you later deploy the project and confirm that the URL works. Be ready to explain its current limitations (session-only data; no database or login).
