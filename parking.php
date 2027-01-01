@@ -43,6 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['issue_permit'])) {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <title>Parking Permit Module</title>
     <style>
         body {
@@ -135,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['issue_permit'])) {
     <div class="menu">
         <a href="index.php">Home</a>
         <a href="parking.php">Parking Permits</a>
-        <a href="library.php">Library Management</a>
+        <a href="Library.php">Library Management</a>
         <a href="performance.php">Performance Analytics</a>
     </div>
     

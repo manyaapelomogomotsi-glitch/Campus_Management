@@ -36,6 +36,7 @@ if (!isset($_SESSION['students_data'])) {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <title>Campus Management System</title>
     <style>
         body {
@@ -97,7 +98,7 @@ if (!isset($_SESSION['students_data'])) {
     <div class="menu">
         <a href="index.php">Home</a>
         <a href="parking.php">Parking Permits</a>
-        <a href="library.php">Library Management</a>
+        <a href="Library.php">Library Management</a>
         <a href="performance.php">Performance Analytics</a>
     </div>
     

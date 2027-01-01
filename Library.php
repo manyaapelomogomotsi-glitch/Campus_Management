@@ -26,12 +26,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
     
     if (isset($_POST['return_book'])) {
-        $userId = $_POST['user_id'];
-        $bookIndex = (int)$_POST['book_index'];
-        
-        $result = returnBook($userId, $bookIndex, $_SESSION['library_data']);
-        $message = $result['message'];
-        $messageType = $result['success'] ? 'success' : 'error';
+        $bookReference = json_decode($_POST['book_reference'] ?? '', true);
+        if (
+            is_array($bookReference) &&
+            isset($bookReference[0], $bookReference[1]) &&
+            is_string($bookReference[0]) &&
+            filter_var($bookReference[1], FILTER_VALIDATE_INT) !== false
+        ) {
+            $result = returnBook($bookReference[0], (int)$bookReference[1], $_SESSION['library_data']);
+            $message = $result['message'];
+            $messageType = $result['success'] ? 'success' : 'error';
+        } else {
+            $message = 'Please select a valid borrowed book.';
+            $messageType = 'error';
+        }
     }
     
     if (isset($_POST['view_user'])) {
@@ -57,6 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta name="robots" content="noindex, nofollow">
     <title>Library Module</title>
     <style>
         body {
@@ -156,7 +165,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <div class="menu">
         <a href="index.php">Home</a>
         <a href="parking.php">Parking Permits</a>
-        <a href="library.php">Library Management</a>
+        <a href="Library.php">Library Management</a>
         <a href="performance.php">Performance Analytics</a>
     </div>
     
@@ -193,7 +202,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label>Select User ID:</label>
             <select name="user_id">
                 <?php foreach ($_SESSION['library_data']['users'] as $id => $user): ?>
-                    <option value="<?php echo $id; ?>"><?php echo $id . " - " . htmlspecialchars($user['name']); ?></option>
+                    <option value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($id . " - " . $user['name'], ENT_QUOTES, 'UTF-8'); ?></option>
                 <?php endforeach; ?>
             </select>
             <input type="submit" name="view_user" value="View Summary">
@@ -208,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <label>User ID:</label>
             <select name="user_id" required>
                 <?php foreach ($_SESSION['library_data']['users'] as $id => $user): ?>
-                    <option value="<?php echo $id; ?>"><?php echo $id . " - " . htmlspecialchars($user['name']); ?></option>
+                    <option value="<?php echo htmlspecialchars($id, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($id . " - " . $user['name'], ENT_QUOTES, 'UTF-8'); ?></option>
                 <?php endforeach; ?>
             </select>
             <br>
@@ -235,11 +244,41 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <hr>
         
         <h3>Return a Book</h3>
-        <form method="post">
-            <label>User ID:</label>
-            <select name="user_id" required>
-                <?php foreach ($_SESSION['library_data']['users'] as $id => $user): ?>
-                    <option value="<?php echo $id; ?>"><?php echo $id . " - " . htmlspecialchars($user['name']); ?></option>
-                <?php endforeach; ?>
-            </select>
-            <br>
+        <?php
+        $hasBorrowedBooks = false;
+        foreach ($_SESSION['library_data']['users'] as $user) {
+            foreach ($user['borrowed_books'] as $book) {
+                if (!$book['returned']) {
+                    $hasBorrowedBooks = true;
+                    break 2;
+                }
+            }
+        }
+        ?>
+        <?php if ($hasBorrowedBooks): ?>
+            <form method="post">
+                <label>Borrowed Book:</label>
+                <select name="book_reference" required>
+                    <?php foreach ($_SESSION['library_data']['users'] as $id => $user): ?>
+                        <?php foreach ($user['borrowed_books'] as $index => $book): ?>
+                            <?php if (!$book['returned']): ?>
+                                <?php $reference = htmlspecialchars(json_encode([$id, $index]), ENT_QUOTES, 'UTF-8'); ?>
+                                <?php $label = $id . ' - ' . $book['book_title'] . ' (' . $user['name'] . ')'; ?>
+                                <option value="<?php echo $reference; ?>"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></option>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </select>
+                <input type="submit" name="return_book" value="Return Book">
+            </form>
+        <?php else: ?>
+            <p>No books are currently borrowed.</p>
+        <?php endif; ?>
+    </div>
+
+    <div class="footer">
+        Campus Management System
+    </div>
+</div>
+</body>
+</html>

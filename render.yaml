@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: campus-management-manya-apelomogomotsi
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: true
