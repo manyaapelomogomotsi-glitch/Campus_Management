@@ -12,18 +12,18 @@ The app uses PHP sessions rather than a database. Its example records and change
 
 1. Install and open [XAMPP](https://www.apachefriends.org/).
 2. In the XAMPP Control Panel, start **Apache**. MySQL is not needed for this project.
-3. Put the project folder inside XAMPP's `htdocs` directory. The default location is `C:\\xampp\\htdocs\\Campus_Management`.
+3. Put the project folder inside XAMPP's `htdocs` directory. The default location is `C:\xampp\htdocs\Campus_Management`.
    - To clone with Git, open Command Prompt and run:
 
      ```bat
-     cd C:\\xampp\\htdocs
+     cd C:\xampp\htdocs
      git clone https://github.com/manyaapelomogomotsi-glitch/Campus_Management.git
      ```
 
-   - Or download the repository ZIP from GitHub and extract the `Campus_Management` folder into `C:\\xampp\\htdocs`.
+   - Or download the repository ZIP from GitHub and extract the `Campus_Management` folder into `C:\xampp\htdocs`.
 4. Open [http://localhost/Campus_Management/](http://localhost/Campus_Management/) in your browser.
 
-If you installed XAMPP somewhere other than `C:\\xampp`, use that installation's `htdocs` folder. No Composer packages, database setup, or MySQL service are required.
+If you installed XAMPP somewhere other than `C:\xampp`, use that installation's `htdocs` folder. No Composer packages, database setup, or MySQL service are required.
 
 ## Portfolio and CV
 
