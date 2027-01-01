@@ -1,34 +1,31 @@
 # Campus Management System
 
-A small PHP application with three campus administration modules:
+This is a PHP project for a campus. It has pages for parking permits, library books, and student marks.
 
-- **Parking permits** — issue student, staff, and visitor permits and track capacity and revenue.
-- **Library management** — register readers, borrow and return books, and calculate late fines.
-- **Performance analytics** — view student marks, grades, and class statistics.
+## What it does
 
-The app uses PHP sessions rather than a database. Its example records and changes are temporary; do not enter real student or personal information.
+- Issue parking permits and see the total permits and money collected.
+- Register library users, borrow or return books, and check late fines.
+- View student marks and class results.
 
-## Run with XAMPP on Windows
+## Run it with XAMPP on Windows
 
 1. Install and open [XAMPP](https://www.apachefriends.org/).
-2. In the XAMPP Control Panel, start **Apache**. MySQL is not needed for this project.
-3. Put the project folder inside XAMPP's `htdocs` directory. The default location is `C:\xampp\htdocs\Campus_Management`.
-   - To clone with Git, open Command Prompt and run:
+2. Start **Apache** in the XAMPP Control Panel. You do not need to start MySQL.
+3. Put the project folder in XAMPP's `htdocs` folder. Usually it is `C:\xampp\htdocs\Campus_Management`.
 
-     ```bat
-     cd C:\xampp\htdocs
-     git clone https://github.com/manyaapelomogomotsi-glitch/Campus_Management.git
-     ```
+   If Git is installed, you can open Command Prompt and run:
 
-   - Or download the repository ZIP from GitHub and extract the `Campus_Management` folder into `C:\xampp\htdocs`.
+   ```bat
+   cd C:\xampp\htdocs
+   git clone https://github.com/manyaapelomogomotsi-glitch/Campus_Management.git
+   ```
+
+   You can also download the ZIP from GitHub and extract the `Campus_Management` folder into `htdocs`.
 4. Open [http://localhost/Campus_Management/](http://localhost/Campus_Management/) in your browser.
 
-If you installed XAMPP somewhere other than `C:\xampp`, use that installation's `htdocs` folder. No Composer packages, database setup, or MySQL service are required.
+## Notes
 
-## Portfolio and CV
+The project uses PHP sessions, not a database. Data is temporary, so do not use real student or personal information. No extra PHP packages are needed.
 
-Until you have a live deployment, link to this public repository from your CV or portfolio rather than listing a non-working demo URL. For example:
-
-> **Campus Management System** — Built a PHP application for campus parking permits, library borrowing and fines, and student performance reporting. [Source code](https://github.com/manyaapelomogomotsi-glitch/Campus_Management)
-
-Only add a **Live demo** link if you later deploy the project and confirm that the URL works. Be ready to explain its current limitations (session-only data; no database or login).
+If you put this project on your CV, link to the [GitHub repository](https://github.com/manyaapelomogomotsi-glitch/Campus_Management). Only add a live demo link if you deploy it and check that it works.
